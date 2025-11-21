@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vazifa Tafsiloti</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://kit.fontawesome.com/yourkitid.js" crossorigin="anonymous"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center py-10">
+  <div class="bg-white shadow-2xl rounded-3xl w-full max-w-xl p-8">
+
+    <h1 class="text-3xl font-bold text-gray-800 mb-6 text-center">Vazifa Tafsiloti</h1>
+
+    <div class="bg-gradient-to-br from-gray-50 to-gray-100 p-6 rounded-2xl shadow-lg mb-8 hover:shadow-2xl transition-all duration-300">
+      <p class="text-gray-800 font-bold text-xl mb-2">{{ todo.title }}</p>
+      <p class="text-gray-500 mb-4">{{ todo.desc }}</p>
+
+      <!-- Status -->
+      <div class="flex gap-3 mb-3">
+        <span class="text-gray-500 font-medium">Holati:</span>
+        {% if todo.status == 'done' %}
+          <span class="px-3 py-1 rounded-full text-sm font-semibold bg-gradient-to-r from-green-200 to-green-400 text-green-800 shadow-inner">
+            Bajarildi
+          </span>
+        {% elif todo.status == 'in_progress' %}
+          <span class="px-3 py-1 rounded-full text-sm font-semibold bg-gradient-to-r from-yellow-200 to-yellow-400 text-yellow-800 shadow-inner">
+            Jarayonda
+          </span>
+        {% else %}
+          <span class="px-3 py-1 rounded-full text-sm font-semibold bg-gradient-to-r from-gray-200 to-gray-400 text-gray-800 shadow-inner">
+            Yangi
+          </span>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-3">
+      <div class="flex gap-3">
+        <a href="{% url 'edit' todo.id %}" class="flex-1 flex items-center justify-center gap-2 bg-yellow-500 text-white px-3 py-2 rounded-full hover:bg-yellow-600 transition shadow-md text-sm font-medium">
+          <i class="fas fa-pen"></i> Tahrirlash
+        </a>
+        <a href="{% url 'mark_done' todo.id %}" class="flex-1 flex items-center justify-center gap-2 bg-green-500 text-white px-3 py-2 rounded-full hover:bg-green-600 transition shadow-md text-sm font-medium">
+          <i class="fas fa-check"></i> Bajarildi
+        </a>
+      </div>
+
+      <a href="{% url 'delete' todo.id %}" class="flex items-center justify-center gap-2 bg-red-500 text-white px-3 py-2 rounded-full hover:bg-red-600 transition shadow-md text-sm font-medium">
+        <i class="fas fa-trash"></i> O'chirish
+      </a>
+
+      <a href="{% url 'home' %}" class="flex items-center justify-center gap-2 bg-blue-500 text-white px-3 py-2 rounded-full hover:bg-blue-600 transition shadow-md text-sm font-medium">
+        <i class="fas fa-arrow-left"></i> Orqaga
+      </a>
+    </div>
+
+  </div>
+</body>
+</html>

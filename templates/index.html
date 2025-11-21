@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vazifalar Ro'yxati</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col items-center py-10">
+
+  <div class="w-full max-w-2xl flex justify-end gap-3 mb-6 px-4">
+    <a href="#" class="bg-blue-500 text-white px-4 py-2 rounded-full hover:bg-blue-600 transition shadow-md">Kirish</a>
+    <a href="#" class="bg-green-500 text-white px-4 py-2 rounded-full hover:bg-green-600 transition shadow-md">Ro'yxatdan o'tish</a>
+  </div>
+
+  <div class="bg-white shadow-2xl rounded-3xl w-full max-w-2xl p-8">
+
+    <h1 class="text-3xl font-bold text-center text-gray-800 mb-8">Vazifalar Ro'yxati</h1>
+
+    <ul class="space-y-4">
+
+      {% for todo in todos %}
+      <li class="flex items-center justify-between bg-gradient-to-br from-gray-50 to-gray-100 p-4 rounded-2xl shadow-md hover:shadow-lg transition">
+        <div class="flex items-center gap-3">
+
+          {% if todo.status == "new" %}
+            <span class="px-3 py-1 rounded-full text-sm font-medium bg-gradient-to-r from-yellow-200 to-yellow-400 text-yellow-800 shadow-inner">
+              Kutilmoqda
+            </span>
+          {% elif todo.status == "in_progress" %}
+            <span class="px-3 py-1 rounded-full text-sm font-medium bg-gradient-to-r from-blue-200 to-blue-400 text-blue-800 shadow-inner">
+              Jarayonda
+            </span>
+          {% else %}
+            <span class="px-3 py-1 rounded-full text-sm font-medium bg-gradient-to-r from-green-200 to-green-400 text-green-800 shadow-inner">
+              Bajarildi
+            </span>
+          {% endif %}
+
+          {% if todo.status == "done" %}
+            <span class="text-gray-400 line-through font-medium">{{ todo.title }}</span>
+          {% else %}
+            <span class="text-gray-800 font-medium">{{ todo.title }}</span>
+          {% endif %}
+        </div>
+
+        <div class="flex gap-3">
+          <a href="{% url 'detail' todo.id %}" class="text-blue-500 hover:text-blue-600" title="Detail">
+            <i class="fas fa-eye"></i>
+          </a>
+          <a href="#" class="text-green-500 hover:text-green-600" title="Edit">
+            <i class="fas fa-pen"></i>
+          </a>
+          <a href="{% url 'delete' todo.id %}" class="text-red-500 hover:text-red-600" title="Delete">
+            <i class="fas fa-trash"></i>
+          </a>
+        </div>
+      </li>
+      {% empty %}
+        <p class="text-center text-gray-500">Hozircha vazifalar yo‘q…</p>
+      {% endfor %}
+
+    </ul>
+
+    <div class="mt-6 text-center">
+      <a href="{% url 'create' %}" class="bg-blue-500 text-white px-6 py-2 rounded-full hover:bg-blue-600 transition inline-block shadow-md">
+        + Yangi Vazifa
+      </a>
+    </div>
+
+  </div>
+</body>
+</html>
